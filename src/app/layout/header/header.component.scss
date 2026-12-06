@@ -6,9 +6,9 @@
   padding: 0 5%;
   background: var(--color-white);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-  position: sticky;   // ← ajouté : le header reste toujours visible
-  top: 0;             // ← ajouté
-  z-index: 200;        // ← ajouté : passe au-dessus du reste du contenu
+  position: sticky;   // le header reste toujours visible
+  top: 0;            
+  z-index: 200;        // passe au-dessus du reste du contenu
 
   &__logo img {
     height: 50px;
@@ -98,8 +98,8 @@
 
     &__nav {
       position: fixed;
-      inset: 0;                                        // ← couvre tout l'écran (top/right/bottom/left = 0)
-      padding: calc(var(--header-height) + 2rem) 1rem 2rem; // ← espace pour ne pas être sous le header
+      inset: 0;                                        // couvre tout l'écran (top/right/bottom/left = 0)
+      padding: calc(var(--header-height) + 2rem) 1rem 2rem; // espace pour ne pas être sous le header
       background: var(--color-white);
       display: flex;
       flex-direction: column;
@@ -121,7 +121,7 @@
     }
 
     &__cta--mobile {
-      display: inline-flex !important;   // ⚠️ voir explication ci-dessous
+      display: inline-flex !important; 
       margin-top: 1rem;
     }
   }

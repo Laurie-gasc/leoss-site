@@ -91,4 +91,14 @@ background: color.adjust(#204a58, $lightness: -5%);
       }
     }
   }
+
+  .link-cookies {
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+  font: inherit;
+}
 }

@@ -7,7 +7,14 @@
 
   <div class="footer__main">
     <div class="footer__col">
-<img src="images/Logo_leoss.png" alt="LEOSS" class="footer__logo" width="50" height="50">      <p class="footer__text">
+      <img
+        src="images/Logo_leoss.png"
+        alt="LEOSS"
+        class="footer__logo"
+        width="50"
+        height="50"
+      />
+      <p class="footer__text">
         Spécialistes des solutions photovoltaïques pour particuliers.
       </p>
     </div>
@@ -30,17 +37,20 @@
       <p>📞 06 75 13 04 44</p>
       <p>✉️ leoss.solutions&#64;gmail.com</p>
     </div>
-
   </div>
 
   <div class="footer__bottom">
-    <p>&copy; {{ currentYear }} LEOSS - Solutions Énergétiques. Tous droits réservés.</p>
+    <p>
+      &copy; {{ currentYear }} LEOSS - Solutions Énergétiques. Tous droits
+      réservés.
+    </p>
     <a href="#" (click)="openMentionsLegales($event)">Mentions légales</a>
+    <a href="#" (click)="openCookieSettings($event)">Gérer les cookies</a>
   </div>
 
-<app-mentions-legales-modal
-  *ngIf="showMentionsLegales"
-  (close)="closeMentionsLegales()">
-</app-mentions-legales-modal>
-
+  <app-mentions-legales-modal
+    *ngIf="showMentionsLegales"
+    (close)="closeMentionsLegales()"
+  >
+  </app-mentions-legales-modal>
 </footer>

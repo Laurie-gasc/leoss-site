@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Meta } from '@angular/platform-browser';
 import emailjs from '@emailjs/browser';
+import { AnalyticsService } from '../../analytics.service'; // 1. import (adapte les ../)
 
 @Component({
   selector: 'app-contact',
@@ -12,7 +13,10 @@ import emailjs from '@emailjs/browser';
   styleUrl: './contact.component.scss'
 })
 export class ContactComponent implements OnInit {
-  constructor(private meta: Meta) {}
+  constructor(
+    private meta: Meta,
+    private analytics: AnalyticsService // 2. injection
+  ) {}
 
   ngOnInit(): void {
     this.meta.updateTag({
@@ -55,6 +59,7 @@ export class ContactComponent implements OnInit {
       this.PUBLIC_KEY
     )
     .then(() => {
+      this.analytics.trackEvent('generate_lead', { form_name: 'contact' }); // 3. l'événement
       this.sendSuccess = true;
       this.formData = { name: '', email: '', phone: '', message: '' };
       form.resetForm();

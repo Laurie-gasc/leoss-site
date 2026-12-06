@@ -1,0 +1,12 @@
+@if (analytics.bannerVisible()) {
+  <div class="cookie-banner" role="dialog" aria-label="Gestion des cookies">
+    <p>
+      Ce site utilise Google Analytics pour mesurer son audience.
+      Les cookies ne sont déposés qu'avec votre accord.
+    </p>
+    <div class="actions">
+      <button type="button" (click)="refuse()">Refuser</button>
+      <button type="button" (click)="accept()">Accepter</button>
+    </div>
+  </div>
+}
