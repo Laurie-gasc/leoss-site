@@ -6,7 +6,7 @@ declare global {
 
 @Injectable({ providedIn: 'root' })
 export class AnalyticsService {
-  private readonly id = 'G-AB12CD34EF'; // ton vrai ID de mesure
+  private readonly id = 'G-VY9KEBNR0R';
   private loaded = false;
   readonly bannerVisible = signal(false);
 
