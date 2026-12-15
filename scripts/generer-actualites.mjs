@@ -3,6 +3,7 @@
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { marked } from 'marked';
 import { parse } from 'yaml';
+import '../public/admin/typographie.js';
 
 const DOSSIER = 'contenu/actualites';
 const SORTIE = 'src/app/pages/actualites/articles.generes.ts';
@@ -36,9 +37,8 @@ function ajouterCta(html) {
   return html.slice(0, i) + cta() + html.slice(i);
 }
 
-
-// Évite qu'un ":" ou un "?" se retrouve seul en début de ligne.
-const insecables = (t = '') => t.replace(/ ([:;!?»])/g, '\u00a0$1');
+// Espaces insécables avant ? ! : ; et les unités, pour ne jamais les laisser seuls en début de ligne.
+const { texte: insecables, html: insecablesHtml } = globalThis.typographie;
 const echapper = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
 marked.use({
@@ -109,13 +109,13 @@ for (const fichier of readdirSync(DOSSIER).sort()) {
     slug,
     titre: insecables(infos.titre),
     titreSeo: infos.titre_seo || infos.titre,
-    description: infos.description,
+    description: insecables(infos.description),
     date: infos.date,
     maj: infos.maj || infos.date,
     image: `/${(infos.image ?? '').replace(/^\//, '')}`,
-    alt: infos.alt,
+    alt: insecables(infos.alt),
     brouillon,
-    html: ajouterCta(marked.parse(morceaux[2]))
+    html: insecablesHtml(ajouterCta(marked.parse(morceaux[2])))
   });
 }
 

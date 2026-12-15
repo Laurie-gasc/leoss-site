@@ -21,6 +21,8 @@ BON À SAVOIR
 - Un bloc "Demander un devis" est ajouté automatiquement au milieu de l'article
   et un autre à la fin. Pour choisir l'emplacement du premier, écrire [CTA]
   seul sur une ligne, ou [CTA: Titre | Texte] pour changer ses textes.
+- Les espaces insécables sont ajoutées toutes seules avant ? ! : ; % et entre un
+  nombre et son unité (6 kWc, 1 650 €). Rien à faire, même pour un texte collé.
 - Les fichiers qui commencent par _ sont ignorés.
 - Le lien "Actualités" apparaît dans le menu dès le premier article publié.
 - S'il manque une information ou une image, la mise en ligne s'arrête avec un
