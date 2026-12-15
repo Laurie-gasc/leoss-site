@@ -5,7 +5,7 @@
     "ng": "ng",
     "actualites": "node scripts/generer-actualites.mjs",
     "postinstall": "npm run actualites",
-    "prestart": "npm run actualites",
+    "prestart": "npm run actualites -- --brouillons",
     "start": "ng serve",
     "prebuild": "npm run actualites",
     "build": "ng build",

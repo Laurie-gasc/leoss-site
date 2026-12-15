@@ -23,7 +23,13 @@ export class AnalyticsService {
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag('js', new Date());
-    window.gtag('config', this.id, { cookie_expires: 34128000 }); // 13 mois
+    const config: Record<string, any> = { cookie_expires: 34128000 }; // 13 mois
+    if (!/(^|\.)leoss-solutions\.fr$/.test(location.hostname)) {
+      // Aperçus Netlify et test en local : visibles dans DebugView, marqués comme trafic interne.
+      config['debug_mode'] = true;
+      config['traffic_type'] = 'internal';
+    }
+    window.gtag('config', this.id, config);
   }
 
   openBanner() {
@@ -42,6 +48,18 @@ export class AnalyticsService {
         });
       }
     });
+  }
+
+  // Mesure les clics sur tous les liens téléphone, e-mail et "demander un devis" du site,
+  // y compris ceux des articles. Aucun lien n'a besoin d'être déclaré un par un.
+  suivreClics(): void {
+    document.addEventListener('click', (event) => {
+      const lien = (event.target as Element | null)?.closest?.('a');
+      const href = lien?.getAttribute('href') ?? '';
+      if (href.startsWith('tel:')) this.trackEvent('clic_telephone');
+      else if (href.startsWith('mailto:')) this.trackEvent('clic_email');
+      else if (href === '/contact' && /devis|étude/i.test(lien?.textContent ?? '')) this.trackEvent('clic_devis');
+    }, { capture: true });
   }
 
   trackEvent(name: string, params: Record<string, any> = {}) {

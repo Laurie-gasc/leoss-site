@@ -64,5 +64,6 @@ For more information on using the Angular CLI, including detailed command refere
 - Le titre, la description et l'adresse canonique de chaque page se règlent dans son composant, avec `SeoService`.
 - Une nouvelle page se déclare dans `src/app/app.routes.ts` : elle est pré-rendue et ajoutée au sitemap automatiquement.
 - Les articles s'ajoutent dans `contenu/actualites`, voir le fichier `LISEZ-MOI.txt` de ce dossier.
+- Google Analytics reçoit `generate_lead` (formulaire envoyé), `clic_telephone`, `clic_email` et `clic_devis`, uniquement si le visiteur a accepté les cookies.
 - `netlify.toml` fixe la commande de build et le dossier publié, à la place des réglages de l'interface Netlify.
 - Le code exécuté au démarrage ne doit pas utiliser `window` ou `localStorage` directement, car ils n'existent pas pendant le pré-rendu : passer par `afterNextRender`.

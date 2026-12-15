@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, afterNextRender, inject } from '@angular/core';
+import { AnalyticsService } from './analytics.service';
 import { RouterOutlet } from '@angular/router';
 import { HeaderComponent } from './layout/header/header.component';
 import { FooterComponent } from './layout/footer/footer.component';
@@ -12,4 +13,9 @@ import { CookieBannerComponent } from './cookie-banner/cookie-banner.component';
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })
-export class AppComponent {}
+export class AppComponent {
+  constructor() {
+    const analytics = inject(AnalyticsService);
+    afterNextRender(() => analytics.suivreClics());
+  }
+}

@@ -9,6 +9,27 @@ const SORTIE_NOMBRE = 'src/app/pages/actualites/nombre.generes.ts'; // séparé 
 const OBLIGATOIRES = ['titre', 'description', 'date', 'image', 'alt'];
 const erreurs = [];
 
+// Les brouillons sont visibles sur les aperçus Netlify et en local (npm start), jamais sur le site en ligne.
+const AVEC_BROUILLONS = process.argv.includes('--brouillons') || process.env.CONTEXT === 'deploy-preview';
+
+// Bloc d'appel à l'action placé dans le texte.
+const CTA = `<aside class="article-encart">
+<p class="article-encart__titre">Votre toiture est-elle adaptée au solaire ?</p>
+<p>LEOSS étudie votre projet gratuitement, en Haute-Garonne, dans le Tarn et le Tarn-et-Garonne.</p>
+<p class="article-encart__liens"><a class="article-encart__bouton" href="/contact">Demander un devis</a> <a href="tel:+33675130444">06 75 13 04 44</a></p>
+</aside>
+`;
+
+// [CTA] seul sur une ligne fixe la position du bloc. Sinon il est placé avant l'intertitre du milieu.
+function ajouterCta(html) {
+  if (html.includes('<p>[CTA]</p>')) return html.replaceAll('<p>[CTA]</p>\n', CTA);
+  const intertitres = [...html.matchAll(/<h2>/g)].map((m) => m.index);
+  if (intertitres.length < 2) return html;
+  const i = intertitres[Math.floor(intertitres.length / 2)];
+  return html.slice(0, i) + CTA + html.slice(i);
+}
+
+
 // Évite qu'un ":" ou un "?" se retrouve seul en début de ligne.
 const insecables = (t = '') => t.replace(/ ([:;!?»])/g, '\u00a0$1');
 const echapper = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -48,7 +69,8 @@ for (const fichier of readdirSync(DOSSIER).sort()) {
     const i = ligne.indexOf(':');
     if (i > 0) infos[ligne.slice(0, i).trim()] = ligne.slice(i + 1).trim().replace(/^"(.*)"$/, '$1');
   }
-  if (infos.brouillon === 'oui') {
+  const brouillon = infos.brouillon === 'oui';
+  if (brouillon && !AVEC_BROUILLONS) {
     console.log(`Brouillon ignoré : ${fichier}`);
     continue;
   }
@@ -73,7 +95,8 @@ for (const fichier of readdirSync(DOSSIER).sort()) {
     maj: infos.maj || infos.date,
     image: `/${(infos.image ?? '').replace(/^\//, '')}`,
     alt: infos.alt,
-    html: marked.parse(morceaux[2])
+    brouillon,
+    html: ajouterCta(marked.parse(morceaux[2]))
   });
 }
 
@@ -96,6 +119,7 @@ export interface Article {
   maj: string;
   image: string;
   alt: string;
+  brouillon: boolean;
   html: string;
 }
 
@@ -108,4 +132,4 @@ writeFileSync(
 export const NOMBRE_ARTICLES: number = ${articles.length};
 `
 );
-console.log(`Actualités : ${articles.length} article(s) publié(s).`);
+console.log(`Actualités : ${articles.length} article(s)${AVEC_BROUILLONS ? ', brouillons compris' : ' publié(s)'}.`);

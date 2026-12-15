@@ -82,3 +82,30 @@
     color: #5a6b70;
   }
 }
+
+.cta-liste {
+  text-align: center;
+  padding: 4rem 5%;
+  background: var(--color-primary);
+  color: var(--color-white);
+
+  h2 {
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    margin-bottom: 0.6rem;
+  }
+
+  p {
+    margin-bottom: 1.5rem;
+  }
+
+  a {
+    display: inline-block;
+    background: var(--color-accent);
+    color: var(--color-white);
+    text-decoration: none;
+    padding: 0.9rem 1.8rem;
+    border-radius: 30px;
+    font-weight: 500;
+  }
+}

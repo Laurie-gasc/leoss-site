@@ -1,6 +1,6 @@
 import { Component, ViewEncapsulation, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { SeoService } from '../../../seo/seo.service';
 import { ARTICLES, Article } from '../articles.generes';
 import { dateEnFrancais } from '../date';
@@ -15,6 +15,7 @@ import { dateEnFrancais } from '../date';
 })
 export class ArticleComponent {
   private readonly seo = inject(SeoService);
+  private readonly router = inject(Router);
   readonly dateEnFrancais = dateEnFrancais;
   article?: Article;
 
@@ -24,6 +25,15 @@ export class ArticleComponent {
       this.article = ARTICLES.find((a) => a.slug === slug);
       this.mettreAJourSeo(slug);
     });
+  }
+
+  // Les liens internes du texte changent de page sans recharger le site,
+  // ce qui conserve aussi la provenance du visiteur pour Google Analytics.
+  suivreLien(event: MouseEvent): void {
+    const href = (event.target as Element).closest('a')?.getAttribute('href');
+    if (!href?.startsWith('/') || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    this.router.navigateByUrl(href);
   }
 
   private mettreAJourSeo(slug: string | null): void {
@@ -42,6 +52,7 @@ export class ArticleComponent {
       titre: `${a.titreSeo} | LEOSS`,
       description: a.description,
       image: a.image,
+      noindex: a.brouillon,
       article: { titre: a.titre, date: a.date, miseAJour: a.maj }
     });
   }

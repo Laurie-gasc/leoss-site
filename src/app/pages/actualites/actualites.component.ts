@@ -22,7 +22,7 @@ export class ActualitesComponent implements OnInit {
       chemin: '/actualites',
       titre: 'Actualités et conseils sur le solaire | LEOSS',
       description: 'Conseils, chantiers et actualités du photovoltaïque par LEOSS, installateur certifié RGE QualiPV près de Toulouse.',
-      noindex: this.articles.length === 0 // page cachée de Google tant qu'elle est vide
+      noindex: this.articles.every((a) => a.brouillon) // page cachée de Google tant qu'elle est vide
     });
   }
 }

@@ -8,7 +8,7 @@
     <article class="carte">
       <img [src]="article.image" [alt]="article.alt" [attr.loading]="premier ? null : 'lazy'">
       <div class="carte__contenu">
-        <time [attr.datetime]="article.date">{{ dateEnFrancais(article.date) }}</time>
+        <time [attr.datetime]="article.date">{{ dateEnFrancais(article.date) }}{{ article.brouillon ? ' (brouillon)' : '' }}</time>
         <h2><a [routerLink]="['/actualites', article.slug]">{{ article.titre }}</a></h2>
         <p>{{ article.description }}</p>
       </div>
@@ -16,4 +16,10 @@
   } @empty {
     <p class="liste__vide">Les premiers articles arrivent bientôt.</p>
   }
+</section>
+
+<section class="cta-liste">
+  <h2>Un projet solaire ?</h2>
+  <p>Contactez-nous pour une étude personnalisée et gratuite.</p>
+  <a routerLink="/contact">Demander un devis →</a>
 </section>
