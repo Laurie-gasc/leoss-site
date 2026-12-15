@@ -1,6 +1,6 @@
 <header class="header">
   <a routerLink="/" class="header__logo" (click)="fermerMenu()">
-<img src="images/Logo_leoss.png" alt="LEOSS - Solutions Énergétiques" width="50" height="50">  </a>
+<img src="images/logo-leoss-100.webp" alt="LEOSS - Solutions Énergétiques" width="50" height="50">  </a>
 
   <button class="header__burger" (click)="toggleMenu()" [class.active]="menuOuvert" aria-label="Menu">
     <span></span>
@@ -14,6 +14,9 @@
     <a routerLink="/nos-solutions" routerLinkActive="active" (click)="fermerMenu()">Nos solutions</a>
     <a routerLink="/realisations" routerLinkActive="active" (click)="fermerMenu()">Nos réalisations</a>
     <a routerLink="/avis-clients" routerLinkActive="active" (click)="fermerMenu()">Avis clients</a>
+    @if (afficherActualites) {
+      <a routerLink="/actualites" routerLinkActive="active" (click)="fermerMenu()">Actualités</a>
+    }
     <a routerLink="/contact" routerLinkActive="active" (click)="fermerMenu()">Contact</a>
 
     <a routerLink="/contact" class="header__cta header__cta--mobile" (click)="fermerMenu()">

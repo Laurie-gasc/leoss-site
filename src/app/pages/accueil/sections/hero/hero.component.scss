@@ -43,6 +43,14 @@
     font-weight: 600;
     color: var(--color-primary);
     line-height: 1.25;
+    margin-bottom: 0.5rem;
+  }
+
+  &__slogan {
+    font-family: var(--font-heading);
+    font-size: clamp(1rem, 2.6vw, 1.2rem);
+    font-weight: 500;
+    color: var(--color-secondary);
     margin-bottom: 1rem;
   }
 

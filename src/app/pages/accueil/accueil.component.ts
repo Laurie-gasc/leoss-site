@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Meta } from '@angular/platform-browser';
+import { SeoService } from '../../seo/seo.service';
 import { HeroComponent } from './sections/hero/hero.component';
 import { PointsFortsComponent } from './sections/points-forts/points-forts.component';
 import { NosSolutionsPreviewComponent } from './sections/nos-solutions-preview/nos-solutions-preview.component';
@@ -12,12 +12,13 @@ import { NosSolutionsPreviewComponent } from './sections/nos-solutions-preview/n
   styleUrl: './accueil.component.scss'
 })
 export class AccueilComponent implements OnInit {
-  constructor(private meta: Meta) {}
+  constructor(private seo: SeoService) {}
 
   ngOnInit(): void {
-    this.meta.updateTag({
-      name: 'description',
-      content: 'LEOSS, installateur de panneaux photovoltaïques en Haute-Garonne (31), Tarn (81) et Tarn-et-Garonne (82). Certifiés RGE QualiPV.'
+    this.seo.appliquer({
+      chemin: '/',
+      titre: 'Installateur de panneaux solaires près de Toulouse | LEOSS',
+      description: 'LEOSS, installateur de panneaux photovoltaïques en Haute-Garonne (31), Tarn (81) et Tarn-et-Garonne (82). Certifiés RGE QualiPV.'
     });
   }
 }

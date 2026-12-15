@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { SectionTagComponent } from '../../shared/section-tag/section-tag.component';
-import { Meta } from '@angular/platform-browser';
+import { SeoService } from '../../seo/seo.service';
 
 @Component({
   selector: 'app-a-propos',
@@ -10,12 +10,13 @@ import { Meta } from '@angular/platform-browser';
   styleUrl: './a-propos.component.scss'
 })
 export class AProposComponent implements OnInit {
-  constructor(private meta: Meta) {}
+  constructor(private seo: SeoService) {}
 
   ngOnInit(): void {
-    this.meta.updateTag({
-      name: 'description',
-      content: 'Rémi Cattiau, électricien et installateur solaire certifié RGE QualiPV, basé à Saint-Marcel-Paulel. Découvrez l\'histoire de LEOSS.'
+    this.seo.appliquer({
+      chemin: '/a-propos',
+      titre: 'Électricien et installateur solaire RGE QualiPV | LEOSS',
+      description: 'Rémi Cattiau, électricien et installateur solaire certifié RGE QualiPV, basé à Saint-Marcel-Paulel. Découvrez l\'histoire de LEOSS.'
     });
   }
 }

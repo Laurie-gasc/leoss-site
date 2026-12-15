@@ -1,11 +1,11 @@
 <section class="page-banner">
-  <h1>Nos réalisations</h1>
+  <h1>Nos réalisations photovoltaïques</h1>
   <p>Découvrez nos installations récentes</p>
 </section>
 
 <section class="galerie">
   <div class="galerie__item" *ngFor="let projet of realisations">
-    <img [src]="projet.image" [alt]="projet.title">
+    <img [src]="projet.image" [alt]="projet.alt" loading="lazy">
     <div class="galerie__overlay">
       <h3>{{ projet.title }}</h3>
     </div>

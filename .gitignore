@@ -40,3 +40,7 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+
+# Généré à partir de contenu/actualites à chaque build
+/src/app/pages/actualites/*.generes.ts

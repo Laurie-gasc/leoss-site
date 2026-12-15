@@ -1,5 +1,5 @@
 <section class="page-banner">
-  <h1>Nos solutions</h1>
+  <h1>Nos solutions photovoltaïques pour votre maison</h1>
   <p>Des solutions solaires pensées pour votre habitation</p>
 </section>
 
@@ -18,13 +18,13 @@
     <a routerLink="/contact" class="etude-drone__link">Demander une étude →</a>
   </div>
   <div class="etude-drone__image">
-    <img src="images/solutions/drone.jpeg" alt="Étude de toiture par drone">
+    <img src="images/solutions/drone.webp" fetchpriority="high" alt="Étude de toiture par drone">
   </div>
 </section>
 
 <section class="solution-detail" *ngFor="let solution of solutions; let i = index" [class.reverse]="i % 2 !== 0">
   <div class="solution-detail__image">
-    <img [src]="solution.image" [alt]="solution.title">
+    <img [src]="solution.image" [alt]="solution.title" loading="lazy">
   </div>
   <div class="solution-detail__content">
     <span class="solution-detail__badge" *ngIf="solution.optionnel">En option</span>

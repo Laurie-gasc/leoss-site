@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { SectionTagComponent } from '../../shared/section-tag/section-tag.component';
-import { Meta } from '@angular/platform-browser';
+import { SeoService } from '../../seo/seo.service';
 
 interface Avis {
   nom: string;
@@ -17,13 +17,13 @@ interface Avis {
   styleUrl: './avis-clients.component.scss',
 })
 export class AvisClientsComponent implements OnInit {
-  constructor(private meta: Meta) {}
+  constructor(private seo: SeoService) {}
 
   ngOnInit(): void {
-    this.meta.updateTag({
-      name: 'description',
-      content:
-        'Avis et témoignages clients sur les installations solaires LEOSS en Haute-Garonne, Tarn et Tarn-et-Garonne.',
+    this.seo.appliquer({
+      chemin: '/avis-clients',
+      titre: 'Avis clients : installation de panneaux solaires | LEOSS',
+      description: 'Avis et témoignages clients sur les installations solaires LEOSS en Haute-Garonne, Tarn et Tarn-et-Garonne.'
     });
   }
 

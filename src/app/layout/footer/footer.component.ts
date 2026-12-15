@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { NOMBRE_ARTICLES } from '../../pages/actualites/nombre.generes';
 import { RouterLink } from '@angular/router';
 import { MentionsLegalesModalComponent } from '../../shared/mentions-legales-modal/mentions-legales-modal.component';
 import { AnalyticsService } from '../../analytics.service';
@@ -12,6 +13,7 @@ import { AnalyticsService } from '../../analytics.service';
   styleUrl: './footer.component.scss'
 })
 export class FooterComponent {
+  readonly afficherActualites = NOMBRE_ARTICLES > 0; // le lien apparaît dès le premier article publié
   currentYear = new Date().getFullYear();
   showMentionsLegales = false;
 

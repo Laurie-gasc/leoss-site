@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { SectionTagComponent } from '../../shared/section-tag/section-tag.component';
-import { Meta } from '@angular/platform-browser';
+import { SeoService } from '../../seo/seo.service';
 
 interface Solution {
   image: string;
@@ -20,18 +20,19 @@ interface Solution {
   styleUrl: './nos-solutions.component.scss'
 })
 export class NosSolutionsComponent implements OnInit {
-  constructor(private meta: Meta) {}
+  constructor(private seo: SeoService) {}
 
   ngOnInit(): void {
-    this.meta.updateTag({
-      name: 'description',
-      content: 'Panneaux photovoltaïques, batterie virtuelle, borne de recharge, eau chaude : découvrez les solutions solaires de LEOSS en Haute-Garonne, Tarn et Tarn-et-Garonne.'
+    this.seo.appliquer({
+      chemin: '/nos-solutions',
+      titre: 'Panneaux photovoltaïques en Haute-Garonne (31) | LEOSS',
+      description: 'Panneaux photovoltaïques, batterie virtuelle, borne de recharge, eau chaude : découvrez les solutions solaires de LEOSS en Haute-Garonne, Tarn et Tarn-et-Garonne.'
     });
   }
 
   solutions: Solution[] = [
     {
-      image: 'images/solutions/panneaux.jpg',
+      image: 'images/solutions/panneaux.webp',
       title: 'Panneaux photovoltaïques',
       description: 'La base de votre installation : des panneaux solaires adaptés à votre toiture pour produire votre propre électricité.',
       points: [
@@ -41,7 +42,7 @@ export class NosSolutionsComponent implements OnInit {
       ]
     },
     {
-      image: 'images/solutions/batterie-virtuelle.png',
+      image: 'images/solutions/batterie-virtuelle.webp',
       title: 'Batterie virtuelle',
       description: 'Stockez virtuellement votre surplus de production pour l\'utiliser quand vous en avez besoin, sans batterie physique à installer.',
       points: [
@@ -51,7 +52,7 @@ export class NosSolutionsComponent implements OnInit {
       ]
     },
     {
-      image: 'images/solutions/borne-recharge.png',
+      image: 'images/solutions/borne-recharge.webp',
       title: 'Borne de recharge véhicule électrique',
       description: 'En option, complétez votre installation avec une borne de recharge pour votre véhicule électrique.',
       points: [
@@ -62,7 +63,7 @@ export class NosSolutionsComponent implements OnInit {
       optionnel: true
     },
     {
-      image: 'images/solutions/pompe-a-chaleur.jpg',
+      image: 'images/solutions/pompe-a-chaleur.webp',
       title: 'Pompe à chaleur & production d\'eau chaude',
       description: 'Raccordez votre installation solaire à votre système de production d\'eau chaude pour optimiser votre autoconsommation, quel que soit votre équipement.',
       points: [

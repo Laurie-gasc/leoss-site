@@ -57,3 +57,12 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+## Pré-rendu, SEO et actualités
+
+- Chaque page est transformée en HTML au build (`npm run build`). Utiliser cette commande plutôt que `ng build`, qui ne crée ni le sitemap ni les adresses définitives.
+- Le titre, la description et l'adresse canonique de chaque page se règlent dans son composant, avec `SeoService`.
+- Une nouvelle page se déclare dans `src/app/app.routes.ts` : elle est pré-rendue et ajoutée au sitemap automatiquement.
+- Les articles s'ajoutent dans `contenu/actualites`, voir le fichier `LISEZ-MOI.txt` de ce dossier.
+- `netlify.toml` fixe la commande de build et le dossier publié, à la place des réglages de l'interface Netlify.
+- Le code exécuté au démarrage ne doit pas utiliser `window` ou `localStorage` directement, car ils n'existent pas pendant le pré-rendu : passer par `afterNextRender`.
