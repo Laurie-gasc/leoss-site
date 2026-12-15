@@ -28,11 +28,7 @@ L'étude sert donc à répondre à trois questions simples : combien de panneaux
 
 ## Comment se déroule l'étude chez LEOSS
 
-L'étude est réalisée avec un partenaire spécialisé, Roll's Altitude. Les images servent ensuite à préparer une proposition adaptée à votre maison et à vos besoins.
-
-> Une étude vraiment particulièrement sérieuse a été faite au préalable avec l'utilisation d'un drone.
-
-Cet avis est celui d'un client dont l'installation a été posée en octobre 2026.
+L'étude est réalisée avec un partenaire spécialisé, Roll's Altitude. Les photos prises par drone servent à modéliser la toiture, à positionner les panneaux et à simuler l'ensoleillement. La proposition est ensuite adaptée à votre maison et à vos besoins.
 
 ## Et après l'étude ?
 
