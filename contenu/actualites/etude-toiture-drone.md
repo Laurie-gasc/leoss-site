@@ -1,12 +1,12 @@
 ---
-titre: Étude de toiture par drone : à quoi sert-elle avant d'installer des panneaux solaires ?
+titre: "Étude de toiture par drone : à quoi sert-elle avant d'installer des panneaux solaires ?"
+adresse: etude-toiture-drone
 titre_seo: Étude de toiture par drone avant panneaux solaires
-description: État du toit, orientation, zones d'ombre : ce que l'étude par drone permet de vérifier avant de poser des panneaux photovoltaïques.
+description: "État du toit, orientation, zones d'ombre : ce que l'étude par drone permet de vérifier avant de poser des panneaux photovoltaïques."
 date: 2027-01-12
-maj:
 image: /images/solutions/drone.webp
 alt: Pilote de drone étudiant la toiture d'une maison avant la pose de panneaux solaires
-brouillon: oui
+brouillon: true
 ---
 
 Une étude par drone permet de vérifier l'état de votre toiture, son orientation et son potentiel de production avant de choisir vos panneaux. Elle évite de monter sur le toit et donne des mesures précises pour dimensionner l'installation.

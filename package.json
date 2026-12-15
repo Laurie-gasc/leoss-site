@@ -33,6 +33,7 @@
     "@angular-devkit/build-angular": "^19.2.19",
     "@angular/cli": "^19.2.19",
     "@angular/compiler-cli": "^19.2.0",
+    "@sveltia/cms": "5.7.5",
     "@types/jasmine": "~5.1.0",
     "jasmine-core": "~5.6.0",
     "karma": "~6.4.0",
@@ -41,6 +42,7 @@
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
     "marked": "^15.0.12",
-    "typescript": "~5.7.2"
+    "typescript": "~5.7.2",
+    "yaml": "^2.9.1"
   }
 }

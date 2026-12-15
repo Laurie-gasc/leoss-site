@@ -1,6 +1,9 @@
 PUBLIER UN ARTICLE
 
-1. Copier _modele.md et le renommer, par exemple : etude-toiture-drone.md
+Le plus simple est de passer par l'éditeur : https://leoss-solutions.fr/admin/
+La méthode ci-dessous sert seulement à ajouter un article à la main.
+
+1. Copier contenu/modele-article.md dans ce dossier et le renommer, par exemple : etude-toiture-drone.md
    Le nom du fichier devient l'adresse : /actualites/etude-toiture-drone
    Minuscules, chiffres et tirets uniquement, sans accent ni espace.
 2. Remplir l'en-tête (entre les deux lignes ---) puis écrire le texte en dessous.
@@ -13,11 +16,11 @@ PUBLIER UN ARTICLE
 
 BON À SAVOIR
 
-- "brouillon: oui" garde l'article hors du site en ligne. Il reste visible sur
+- "brouillon: true" garde l'article hors du site en ligne. Il reste visible sur
   l'aperçu Netlify de la pull request, pour le relire et le faire valider.
 - Un bloc "Demander un devis" est ajouté automatiquement au milieu de l'article
   et un autre à la fin. Pour choisir l'emplacement du premier, écrire [CTA]
-  seul sur une ligne.
+  seul sur une ligne, ou [CTA: Titre | Texte] pour changer ses textes.
 - Les fichiers qui commencent par _ sont ignorés.
 - Le lien "Actualités" apparaît dans le menu dès le premier article publié.
 - S'il manque une information ou une image, la mise en ligne s'arrête avec un

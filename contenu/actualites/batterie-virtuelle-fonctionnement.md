@@ -1,12 +1,12 @@
 ---
-titre: Batterie virtuelle : comment ça marche ?
-titre_seo: Batterie virtuelle solaire : comment ça marche ?
+titre: "Batterie virtuelle : comment ça marche ?"
+adresse: batterie-virtuelle-fonctionnement
+titre_seo: "Batterie virtuelle solaire : comment ça marche ?"
 description: Principe, différences avec une batterie physique et points à vérifier avant de choisir une batterie virtuelle pour vos panneaux solaires.
 date: 2027-01-05
-maj:
 image: /images/solutions/batterie-virtuelle.webp
 alt: Ordinateur affichant le suivi de production d'une installation solaire
-brouillon: oui
+brouillon: true
 ---
 
 Une batterie virtuelle comptabilise l'électricité solaire que vous ne consommez pas tout de suite, pour la déduire plus tard de votre consommation. Aucun appareil de stockage n'est installé chez vous.

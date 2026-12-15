@@ -9,7 +9,7 @@ const DIST = 'dist/leoss-site/browser';
 
 const pages = readdirSync(DIST, { recursive: true })
   .map((f) => join(DIST, f))
-  .filter((f) => f.endsWith('index.html') && dirname(f) !== DIST)
+  .filter((f) => f.endsWith('index.html') && dirname(f) !== DIST && dirname(f) !== join(DIST, 'admin'))
   .sort((a, b) => b.length - a.length);
 
 for (const page of pages) {

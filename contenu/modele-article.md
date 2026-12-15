@@ -3,10 +3,9 @@ titre: Titre affiché en haut de l'article
 titre_seo: Titre pour Google, 50 caractères environ
 description: Résumé de 150 caractères environ, affiché dans Google et sur la page Actualités.
 date: 2027-01-12
-maj:
 image: /images/solutions/drone.webp
 alt: Description de la photo en une phrase
-brouillon: non
+brouillon: false
 ---
 
 Premier paragraphe : répondez tout de suite à la question posée dans le titre.

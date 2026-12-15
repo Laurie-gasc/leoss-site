@@ -2,6 +2,7 @@
 // Lancé automatiquement avant chaque build. Voir contenu/actualites/LISEZ-MOI.txt.
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { marked } from 'marked';
+import { parse } from 'yaml';
 
 const DOSSIER = 'contenu/actualites';
 const SORTIE = 'src/app/pages/actualites/articles.generes.ts';
@@ -13,20 +14,26 @@ const erreurs = [];
 const AVEC_BROUILLONS = process.argv.includes('--brouillons') || process.env.CONTEXT === 'deploy-preview';
 
 // Bloc d'appel à l'action placé dans le texte.
-const CTA = `<aside class="article-encart">
-<p class="article-encart__titre">Votre toiture est-elle adaptée au solaire ?</p>
-<p>LEOSS étudie votre projet gratuitement, en Haute-Garonne, dans le Tarn et le Tarn-et-Garonne.</p>
+// Les textes par défaut sont aussi dans public/admin/personnalisation.js : changer les deux.
+const cta = (
+  titre = 'Votre toiture est-elle adaptée au solaire ?',
+  texte = 'LEOSS étudie votre projet gratuitement, en Haute-Garonne, dans le Tarn et le Tarn-et-Garonne.'
+) => `<aside class="article-encart">
+<p class="article-encart__titre">${titre}</p>
+<p>${texte}</p>
 <p class="article-encart__liens"><a class="article-encart__bouton" href="/contact">Demander un devis</a> <a href="tel:+33675130444">06 75 13 04 44</a></p>
 </aside>
 `;
 
-// [CTA] seul sur une ligne fixe la position du bloc. Sinon il est placé avant l'intertitre du milieu.
+// [CTA] ou [CTA: Titre | Texte] seul sur une ligne fixe la position du bloc.
+// Sans aucun bloc, il est placé avant l'intertitre du milieu.
 function ajouterCta(html) {
-  if (html.includes('<p>[CTA]</p>')) return html.replaceAll('<p>[CTA]</p>\n', CTA);
+  const motif = /<p>\[CTA(?:: ?(.*?) \| (.*?))?\]<\/p>\n?/g;
+  if (motif.test(html)) return html.replace(motif, (_, titre, texte) => cta(titre, texte));
   const intertitres = [...html.matchAll(/<h2>/g)].map((m) => m.index);
   if (intertitres.length < 2) return html;
   const i = intertitres[Math.floor(intertitres.length / 2)];
-  return html.slice(0, i) + CTA + html.slice(i);
+  return html.slice(0, i) + cta() + html.slice(i);
 }
 
 
@@ -47,6 +54,22 @@ marked.use({
   }
 });
 
+// L'éditeur écrit du YAML strict. Un en-tête écrit à la main avec un titre du type
+// "Batterie virtuelle : comment ça marche ?" n'en est pas : il est alors lu ligne par ligne.
+function lireEntete(texte) {
+  let infos;
+  try {
+    infos = parse(texte);
+  } catch {
+    infos = {};
+    for (const ligne of texte.split('\n')) {
+      const i = ligne.indexOf(':');
+      if (i > 0) infos[ligne.slice(0, i).trim()] = ligne.slice(i + 1).trim().replace(/^"(.*)"$/, '$1');
+    }
+  }
+  return Object.fromEntries(Object.entries(infos ?? {}).map(([cle, v]) => [cle, v == null ? '' : String(v).trim()]));
+}
+
 const articles = [];
 for (const fichier of readdirSync(DOSSIER).sort()) {
   if (!fichier.endsWith('.md') || fichier.startsWith('_')) continue;
@@ -64,12 +87,8 @@ for (const fichier of readdirSync(DOSSIER).sort()) {
     continue;
   }
 
-  const infos = {};
-  for (const ligne of morceaux[1].split('\n')) {
-    const i = ligne.indexOf(':');
-    if (i > 0) infos[ligne.slice(0, i).trim()] = ligne.slice(i + 1).trim().replace(/^"(.*)"$/, '$1');
-  }
-  const brouillon = infos.brouillon === 'oui';
+  const infos = lireEntete(morceaux[1]);
+  const brouillon = ['oui', 'true'].includes(infos.brouillon);
   if (brouillon && !AVEC_BROUILLONS) {
     console.log(`Brouillon ignoré : ${fichier}`);
     continue;
