@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Meta } from '@angular/platform-browser';
+import { SeoService } from '../../seo/seo.service';
 import emailjs from '@emailjs/browser';
 import { AnalyticsService } from '../../analytics.service'; // 1. import (adapte les ../)
 
@@ -14,14 +14,15 @@ import { AnalyticsService } from '../../analytics.service'; // 1. import (adapte
 })
 export class ContactComponent implements OnInit {
   constructor(
-    private meta: Meta,
+    private seo: SeoService,
     private analytics: AnalyticsService // 2. injection
   ) {}
 
   ngOnInit(): void {
-    this.meta.updateTag({
-      name: 'description',
-      content: 'Contactez LEOSS pour une étude gratuite de votre projet solaire en Haute-Garonne, Tarn ou Tarn-et-Garonne.'
+    this.seo.appliquer({
+      chemin: '/contact',
+      titre: 'Devis panneaux solaires près de Toulouse | LEOSS',
+      description: 'Contactez LEOSS pour une étude gratuite de votre projet solaire en Haute-Garonne, Tarn ou Tarn-et-Garonne.'
     });
   }
 

@@ -3,8 +3,13 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
+    "actualites": "node scripts/generer-actualites.mjs",
+    "postinstall": "npm run actualites",
+    "prestart": "npm run actualites -- --brouillons",
     "start": "ng serve",
+    "prebuild": "npm run actualites",
     "build": "ng build",
+    "postbuild": "node scripts/finaliser-build.mjs",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },
@@ -16,7 +21,9 @@
     "@angular/forms": "^19.2.0",
     "@angular/platform-browser": "^19.2.0",
     "@angular/platform-browser-dynamic": "^19.2.0",
+    "@angular/platform-server": "^19.2.25",
     "@angular/router": "^19.2.0",
+    "@angular/ssr": "^19.2.27",
     "@emailjs/browser": "^4.4.1",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
@@ -26,6 +33,7 @@
     "@angular-devkit/build-angular": "^19.2.19",
     "@angular/cli": "^19.2.19",
     "@angular/compiler-cli": "^19.2.0",
+    "@sveltia/cms": "5.7.5",
     "@types/jasmine": "~5.1.0",
     "jasmine-core": "~5.6.0",
     "karma": "~6.4.0",
@@ -33,6 +41,8 @@
     "karma-coverage": "~2.2.0",
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
-    "typescript": "~5.7.2"
+    "marked": "^15.0.12",
+    "typescript": "~5.7.2",
+    "yaml": "^2.9.1"
   }
 }

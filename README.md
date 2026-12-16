@@ -57,3 +57,14 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+## Pré-rendu, SEO et actualités
+
+- Chaque page est transformée en HTML au build (`npm run build`). Utiliser cette commande plutôt que `ng build`, qui ne crée ni le sitemap ni les adresses définitives.
+- Le titre, la description et l'adresse canonique de chaque page se règlent dans son composant, avec `SeoService`.
+- Une nouvelle page se déclare dans `src/app/app.routes.ts` : elle est pré-rendue et ajoutée au sitemap automatiquement.
+- Les articles s'écrivent dans l'éditeur `/admin/` ([Sveltia CMS](https://sveltiacms.app), réglages dans `public/admin`). Chaque article devient une pull request avec son aperçu Netlify. Ils sont enregistrés dans `contenu/actualites`, où l'on peut aussi les ajouter à la main (voir `LISEZ-MOI.txt`).
+- Accès à l'éditeur : un compte GitHub avec droit d'écriture sur ce dépôt. Le bouton "Se connecter avec GitHub" demande d'installer une fois le fournisseur OAuth GitHub dans Netlify.
+- Google Analytics reçoit `generate_lead` (formulaire envoyé), `clic_telephone`, `clic_email` et `clic_devis`, uniquement si le visiteur a accepté les cookies.
+- `netlify.toml` fixe la commande de build et le dossier publié, à la place des réglages de l'interface Netlify.
+- Le code exécuté au démarrage ne doit pas utiliser `window` ou `localStorage` directement, car ils n'existent pas pendant le pré-rendu : passer par `afterNextRender`.

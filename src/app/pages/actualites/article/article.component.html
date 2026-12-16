@@ -1,0 +1,30 @@
+@if (article) {
+  <article class="article">
+    <a routerLink="/actualites" class="article__retour">← Toutes les actualités</a>
+    @if (article.brouillon) {
+      <p class="article__brouillon">Brouillon, visible uniquement sur l'aperçu</p>
+    }
+    <h1>{{ article.titre }}</h1>
+    <p class="article__date">
+      Publié le <time [attr.datetime]="article.date">{{ dateEnFrancais(article.date) }}</time>
+      @if (article.maj !== article.date) {
+        , mis à jour le <time [attr.datetime]="article.maj">{{ dateEnFrancais(article.maj) }}</time>
+      }
+    </p>
+    <img class="article__image" [src]="article.image" [alt]="article.alt" fetchpriority="high">
+    <div class="article__texte" (click)="suivreLien($event)" [innerHTML]="article.html"></div>
+  </article>
+
+  <section class="article-cta">
+    <h2>Un projet solaire&nbsp;?</h2>
+    <p>Contactez-nous pour une étude personnalisée et gratuite.</p>
+    <a routerLink="/contact" class="article-cta__bouton">Demander un devis →</a>
+    <p class="article-cta__tel">ou appelez le <a href="tel:+33675130444">06 75 13 04 44</a></p>
+  </section>
+} @else {
+  <article class="article">
+    <h1>Article introuvable</h1>
+    <p>Cet article n'existe pas ou a été déplacé.</p>
+    <a routerLink="/actualites" class="article__retour">← Toutes les actualités</a>
+  </article>
+}

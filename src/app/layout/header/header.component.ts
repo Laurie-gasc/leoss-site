@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { NOMBRE_ARTICLES } from '../../pages/actualites/nombre.generes';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
@@ -10,6 +11,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   styleUrl: './header.component.scss'
 })
 export class HeaderComponent {
+  readonly afficherActualites = NOMBRE_ARTICLES > 0; // le lien apparaît dès le premier article publié
   menuOuvert = false;
 
   toggleMenu(): void {

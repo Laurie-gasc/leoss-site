@@ -1,0 +1,30 @@
+PUBLIER UN ARTICLE
+
+Le plus simple est de passer par l'éditeur : https://leoss-solutions.fr/admin/
+La méthode ci-dessous sert seulement à ajouter un article à la main.
+
+1. Copier contenu/modele-article.md dans ce dossier et le renommer, par exemple : etude-toiture-drone.md
+   Le nom du fichier devient l'adresse : /actualites/etude-toiture-drone
+   Minuscules, chiffres et tirets uniquement, sans accent ni espace.
+2. Remplir l'en-tête (entre les deux lignes ---) puis écrire le texte en dessous.
+   Les lignes titre_seo et maj sont facultatives.
+   maj sert à indiquer une date de mise à jour, au format AAAA-MM-JJ.
+3. Déposer les photos dans public/images/actualites, de préférence en .webp
+   et à 1200 pixels de large maximum.
+4. Envoyer sur GitHub. La page Actualités, le sitemap et les balises Google
+   se mettent à jour tout seuls.
+
+BON À SAVOIR
+
+- "brouillon: true" garde l'article hors du site en ligne. Il reste visible sur
+  l'aperçu Netlify de la pull request, pour le relire et le faire valider.
+- Un bloc "Demander un devis" est ajouté automatiquement au milieu de l'article
+  et un autre à la fin. Pour choisir l'emplacement du premier, écrire [CTA]
+  seul sur une ligne, ou [CTA: Titre | Texte] pour changer ses textes.
+- Les espaces insécables sont ajoutées toutes seules avant ? ! : ; % et entre un
+  nombre et son unité (6 kWc, 1 650 €). Rien à faire, même pour un texte collé.
+- Les fichiers qui commencent par _ sont ignorés.
+- Le lien "Actualités" apparaît dans le menu dès le premier article publié.
+- S'il manque une information ou une image, la mise en ligne s'arrête avec un
+  message qui indique quoi corriger. Le site déjà en ligne n'est pas touché.
+- Ne pas renommer un article déjà publié : son adresse changerait.

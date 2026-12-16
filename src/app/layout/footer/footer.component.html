@@ -8,7 +8,7 @@
   <div class="footer__main">
     <div class="footer__col">
       <img
-        src="images/Logo_leoss.png"
+        src="images/logo-leoss-100.webp"
         alt="LEOSS"
         class="footer__logo"
         width="50"
@@ -27,6 +27,9 @@
         <a routerLink="/nos-solutions">Nos solutions</a>
         <a routerLink="/realisations">Nos réalisations</a>
         <a routerLink="/avis-clients">Avis clients</a>
+        @if (afficherActualites) {
+          <a routerLink="/actualites">Actualités</a>
+        }
         <a routerLink="/contact">Contact</a>
       </nav>
     </div>
@@ -34,8 +37,8 @@
     <div class="footer__col">
       <h3>Contact</h3>
       <p>📍 Saint-Marcel-Paulel — Haute-Garonne, Tarn, Tarn-et-Garonne</p>
-      <p>📞 06 75 13 04 44</p>
-      <p>✉️ leoss.solutions&#64;gmail.com</p>
+      <p>📞 <a href="tel:+33675130444">06 75 13 04 44</a></p>
+      <p>✉️ <a href="mailto:leoss.solutions&#64;gmail.com">leoss.solutions&#64;gmail.com</a></p>
     </div>
   </div>
 

@@ -1,0 +1,113 @@
+# Réglages de l'espace d'édition des actualités (https://leoss-solutions.fr/admin/)
+backend:
+  name: github
+  repo: Laurie-gasc/leoss-site
+  branch: main
+  site_domain: leoss-solutions.fr
+  auth_scope: public_repo # accès limité aux dépôts publics, suffisant ici
+  squash_merges: true
+  preview_context: netlify/leoss-solutions/deploy-preview
+  commit_messages:
+    create: 'Actualités : ajout de "{{slug}}"'
+    update: 'Actualités : modification de "{{slug}}"'
+    delete: 'Actualités : suppression de "{{slug}}"'
+    uploadMedia: 'Actualités : ajout de l''image "{{path}}"'
+    deleteMedia: 'Actualités : suppression de l''image "{{path}}"'
+
+# Chaque article passe par Brouillons > En révision > Prêt avant d'être mis en ligne.
+publish_mode: editorial_workflow
+
+site_url: https://leoss-solutions.fr
+display_url: https://leoss-solutions.fr
+app_title: Actualités LEOSS
+logo:
+  src: /images/logo-leoss.webp
+
+media_folder: public/images/actualites
+public_folder: /images/actualites
+media_libraries:
+  default:
+    config:
+      max_file_size: 15000000
+      slugify_filename: true
+      transformations: # les photos envoyées sont allégées automatiquement
+        raster_image:
+          format: webp
+          quality: 80
+          width: 1400
+          height: 1400
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: actualites
+    label: Actualités
+    label_singular: Article
+    description: Les articles publiés sur leoss-solutions.fr/actualites
+    folder: contenu/actualites
+    create: true
+    extension: md
+    format: yaml-frontmatter
+    slug: '{{adresse}}'
+    preview_path: actualites/{{slug}}
+    identifier_field: titre
+    summary: '{{titre}}'
+    sortable_fields:
+      fields: [date, titre]
+      default: { field: date, direction: descending }
+    fields:
+      - name: titre
+        label: Titre de l'article
+        widget: string
+        hint: Le grand titre affiché en haut de la page (H1).
+      - name: adresse
+        label: Adresse de la page
+        widget: string
+        hint: 'La fin de l''adresse, après leoss-solutions.fr/actualites/. Exemple : etude-toiture-drone. Ne plus la changer après publication.'
+        pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Minuscules sans accent, chiffres et tirets uniquement']
+      - name: titre_seo
+        label: Titre pour Google (title)
+        widget: string
+        required: false
+        maxlength: 52
+        hint: '" | LEOSS" est ajouté à la fin automatiquement. Vide = le titre de l''article est utilisé.'
+      - name: description
+        label: Meta description
+        widget: text
+        maxlength: 160
+        hint: Affichée dans Google et sur la page Actualités.
+      - name: date
+        label: Date de publication
+        widget: datetime
+        type: date
+        format: YYYY-MM-DD
+        default: '{{now}}'
+      - name: maj
+        label: Date de mise à jour
+        widget: datetime
+        type: date
+        format: YYYY-MM-DD
+        required: false
+        hint: À remplir seulement quand un article déjà publié est retravaillé.
+      - name: image
+        label: Photo principale
+        widget: image
+        choose_url: false
+      - name: alt
+        label: Description de la photo (texte alternatif)
+        widget: string
+      - name: brouillon
+        label: Masquer l'article
+        widget: boolean
+        required: false
+        default: false
+        hint: Retire l'article du site en ligne sans le supprimer.
+      - name: body
+        label: Texte de l'article
+        widget: markdown
+        modes: [rich_text]
+        buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list]
+        editor_components: [image, table, cta]
+        hint: "Pour placer un appel à l'action, cliquer sur l'icône Bloc devis de la barre d'outils. Sans bloc placé à la main, un bloc est ajouté au milieu de l'article. Un autre figure toujours à la fin."

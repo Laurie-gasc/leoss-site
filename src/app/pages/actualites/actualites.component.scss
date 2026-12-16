@@ -1,0 +1,111 @@
+.page-banner {
+  text-align: center;
+  padding: 4rem 5% 3rem;
+  background: var(--color-light);
+
+  h1 {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    color: var(--color-primary);
+    margin-bottom: 0.5rem;
+  }
+
+  p {
+    color: #5a6b70;
+  }
+}
+
+.liste {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4rem 5%;
+
+  &__vide {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #5a6b70;
+  }
+}
+
+.carte {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+
+  &__contenu {
+    padding: 1.2rem;
+  }
+
+  time {
+    font-size: 0.85rem;
+    color: #5a6b70;
+  }
+
+  h2 {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    line-height: 1.35;
+    margin: 0.4rem 0 0.6rem;
+  }
+
+  a {
+    color: var(--color-primary);
+    text-decoration: none;
+
+    // toute la carte est cliquable
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+
+    &:hover {
+      text-decoration: underline;
+      text-decoration-color: var(--color-accent);
+    }
+  }
+
+  p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #5a6b70;
+  }
+}
+
+.cta-liste {
+  text-align: center;
+  padding: 4rem 5%;
+  background: var(--color-primary);
+  color: var(--color-white);
+
+  h2 {
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    margin-bottom: 0.6rem;
+  }
+
+  p {
+    margin-bottom: 1.5rem;
+  }
+
+  a {
+    display: inline-block;
+    background: var(--color-accent);
+    color: var(--color-white);
+    text-decoration: none;
+    padding: 0.9rem 1.8rem;
+    border-radius: 30px;
+    font-weight: 500;
+  }
+}

@@ -53,6 +53,11 @@
       color: #5a6b70;
       margin-bottom: 0.8rem;
     }
+
+    a {
+      color: var(--color-primary);
+      font-weight: 500;
+    }
   }
 
   &__form {

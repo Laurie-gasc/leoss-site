@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, afterNextRender } from '@angular/core';
 import { AnalyticsService } from '../analytics.service';
 
 @Component({
@@ -7,12 +7,15 @@ import { AnalyticsService } from '../analytics.service';
   templateUrl: './cookie-banner.component.html',
   styleUrl: './cookie-banner.component.scss', // garde le nom de ton fichier de style
 })
-export class CookieBannerComponent implements OnInit {
+export class CookieBannerComponent {
   private readonly key = 'analytics-consent';
 
-  constructor(public analytics: AnalyticsService) {}
+  constructor(public analytics: AnalyticsService) {
+    // Uniquement dans le navigateur : localStorage n'existe pas pendant le pré-rendu.
+    afterNextRender(() => this.lireChoix());
+  }
 
-  ngOnInit() {
+  private lireChoix() {
     const choice = localStorage.getItem(this.key);
     if (choice === 'accepted') {
       this.analytics.init();
